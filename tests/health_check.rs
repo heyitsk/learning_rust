@@ -1,5 +1,6 @@
 //! tests/health_check.rs
 use learning_rust::configuration::{DatabaseSettings, get_configuration};
+use learning_rust::email_client::EmailClient;
 use learning_rust::startup::run;
 use learning_rust::telemetry::{get_subscriber, init_subscriber};
 use once_cell::sync::Lazy;
@@ -38,7 +39,15 @@ async fn spawn_app() -> TestApp {
     configuration.database.database_name = Uuid::new_v4().to_string();
     let connection_pool = configure_database(&configuration.database).await;
 
-    let server = run(listener, connection_pool.clone()).expect("Failed to bind address");
+    // Build a new email client
+    let sender_email = configuration
+        .email_client
+        .sender()
+        .expect("Invalid sender email address.");
+    let email_client = EmailClient::new(configuration.email_client.base_url, sender_email);
+
+    let server =
+        run(listener, connection_pool.clone(), email_client).expect("Failed to bind address");
     let _ = tokio::spawn(server);
     TestApp {
         address,
