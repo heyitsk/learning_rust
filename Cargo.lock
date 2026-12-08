@@ -1581,6 +1581,7 @@ dependencies = [
  "serde_json",
  "sqlx",
  "syn 1.0.109",
+ "thiserror 1.0.69",
  "tokio",
  "tracing",
  "tracing-actix-web",
