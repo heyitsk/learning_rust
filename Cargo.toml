@@ -33,6 +33,9 @@ reqwest = { version = "0.12", default-features = false, features = ["json", "rus
 rand = { version = "0.8", features=["std_rng"] }
 thiserror =  "1"
 anyhow = "1" 
+base64 = "0.13"
+sha3 = "0.9"
+argon2 = { version = "0.4", features = ["std"] }
 # Using table-like toml syntax to avoid a super-long line!
 [dependencies.sqlx]
 version = "0.5.7"
@@ -45,6 +48,7 @@ features = [
 "chrono",
 "migrate"
 ]
+
 
 # Workaround: sqlx-macros 0.5.x uses syn 1 with default-features = false and
 # relies on another crate to enable the rest. Nothing else uses syn 1 anymore.
