@@ -29,7 +29,6 @@ tracing-actix-web = "0.5"
 serde-aux = "3"
 unicode-segmentation = "1"
 validator = "0.14"
-reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
 rand = { version = "0.8", features=["std_rng"] }
 thiserror =  "1"
 anyhow = "1" 
@@ -55,6 +54,10 @@ features = [
 "migrate"
 ]
 
+[dependencies.reqwest]
+version = "0.11"
+default-features = false
+features = ["json", "rustls-tls", "cookies"]
 
 # Workaround: sqlx-macros 0.5.x uses syn 1 with default-features = false and
 # relies on another crate to enable the rest. Nothing else uses syn 1 anymore.
